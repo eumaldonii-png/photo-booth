@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global celebrations photo booth</title>
+<meta name="claude:search" content="A virtual end-of-year photo booth from Global Culture and Community that uses your computer camera, or an uploaded photo, to take framed snapshots. Frames cover many traditions in date order, including Diwali, Hanukkah, the solstice with Yalda and Dongzhi, Christmas, Kwanzaa, Lunar New Year and Ramadan and Eid, plus frames for everyone such as multilingual greetings, one global community, summer holidays, new year, rest and gratitude. It also shows a calendar of this season's observances, the GCC principles behind the booth and a shared box for suggesting traditions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e4,#0a2225);--ink:light-dark(#10292b,#f3ede2);--soft:light-dark(#4b6466,#a9c0bf);--panel:light-dark(#fffdf8,#103236);--line:light-dark(#e3d9c6,#1f4a4f);--teal:#0d3b3e;--accent:light-dark(#d93a2b,#ff6a5a);--gold:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section.band{margin-top:48px}
+section.band>h2{font-size:clamp(28px,3.4vw,36px);margin-bottom:8px}
+.lede{margin:0 0 18px;color:var(--soft);max-width:70ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--teal);color:#f6f0e4;padding:30px 0 28px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.top p{margin:8px 0 0;max-width:62ch;color:#cfe3e1}
+.pillars{display:flex;flex-wrap:wrap;gap:8px}
+.pillars span{border:2px solid #f6f0e4;border-radius:999px;padding:4px 14px;font-family:Fredoka,sans-serif;font-weight:600}
+.pillars span:nth-child(1){border-color:#ff8a7a}.pillars span:nth-child(2){border-color:#ffd23f}.pillars span:nth-child(3){border-color:#7fd1c7}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Global celebrations photo booth</h1>
+      <p>From Global Culture &amp; Community: frames for the many ways colleagues mark the end of the year, and for those who don't celebrate at all. Photos are made in your browser and never uploaded.</p>
+    </div>
+    <div class="pillars" aria-label="GCC pillars"><span>Culture</span><span>Community</span><span>Connection</span></div>
+  </div>
+</header>
+
+<style>
+main{padding:24px 0 48px}
+.booth{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.booth{grid-template-columns:minmax(0,1fr) 340px}.side{position:sticky;top:16px;align-self:start}}
+.stage{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:#123;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.stage canvas{display:block;width:100%;height:100%}
+.gate{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:rgba(10,34,37,.74);color:#f6f0e4}
+.gate[hidden]{display:none}
+.gate h2{font-size:clamp(26px,4vw,40px)}
+.gate p{margin:0;max-width:46ch;color:#d6e7e5}
+.gate .msg{color:#ffd9d3;font-size:15px}
+.big{display:inline-grid;place-items:center;text-align:center;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;min-height:52px}
+.big:hover{filter:brightness(1.08)}
+.big:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:inherit;text-decoration:underline;padding:10px;min-height:44px;cursor:pointer;display:inline-block}
+.count{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;pointer-events:none;color:#fff;font-family:Fredoka,sans-serif;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+.count b{font-size:clamp(90px,18vw,200px);font-weight:700;line-height:1}
+.count span{font-size:22px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:fl .45s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.under{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;justify-content:space-between;margin-top:10px}
+.under p{margin:0;color:var(--soft);font-size:14px}
+.about{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-inline-start:6px solid var(--accent);border-radius:12px;padding:14px 16px}
+.about h3{font-size:21px}
+.about .when{margin:2px 0 6px;font-weight:600;color:var(--accent);font-size:15px}
+.about p{margin:0;max-width:75ch}
+.picker{margin-top:20px}
+.picker h3{font-size:19px;margin:16px 0 8px}
+.picker h3 small{font-family:Inter,sans-serif;font-weight:400;font-size:14px;color:var(--soft)}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+.tpl{display:grid;gap:4px;padding:6px;border-radius:12px;border:2px solid transparent;background:transparent;color:inherit;text-align:start;font-size:14px;line-height:1.25}
+.tpl img{width:100%;aspect-ratio:4/3;border-radius:8px;display:block;background:#2b6f73}
+.tpl small{color:var(--soft);font-size:13px}
+.tpl:hover{background:light-dark(#efe7d6,#143a3e)}
+.tpl[aria-checked=true]{border-color:var(--accent);background:light-dark(#fff1ee,#1b3f43)}
+</style>
+<main class="wrap">
+<div class="booth">
+  <div>
+    <section aria-label="Camera preview">
+      <div class="stage">
+        <canvas id="stage" width="1200" height="900" aria-label="Live preview with the selected frame"></canvas>
+        <video id="vid" playsinline muted hidden></video>
+        <div class="count" id="count" aria-live="assertive"></div>
+        <div class="flash" id="flash"></div>
+        <div class="gate" id="gate">
+          <h2 id="gateH">Ready for your close-up?</h2>
+          <p id="gateP">Turn on your camera to see yourself in the frame. Your browser will ask for permission first.</p>
+          <button class="big" id="camOn">Turn on camera</button>
+          <a class="big" id="camPop" target="_blank" rel="noopener" hidden style="text-decoration:none">Open the camera booth</a>
+          <label class="big" for="file" id="upBig" hidden tabindex="0">Take or choose a photo</label>
+          <label class="link" for="file" id="upLink2" hidden>or choose a photo instead</label>
+          <label class="link" for="file" id="upLink">or use a photo from your computer</label>
+          <p class="msg" id="camMsg" role="status"></p>
+        </div>
+      </div>
+      <div class="under">
+        <p id="srcNote">Tip: good light in front of you makes the best photos.</p>
+        <div><label class="link" for="file">Use a photo</label><button class="link" id="camToggle" hidden>Stop camera</button></div>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+    </section>
+    <div class="about" aria-live="polite">
+      <h3 id="infoT"></h3>
+      <p class="when" id="infoW"></p>
+      <p id="infoD"></p>
+    </div>
+    <section class="picker" aria-label="Choose a frame">
+      <h3>Frames for everyone <small>for any faith, or none</small></h3>
+      <div class="tpls" id="tplA" role="radiogroup" aria-label="Frames for everyone"></div>
+      <h3>Traditions and observances <small>in date order</small></h3>
+      <div class="tpls" id="tplB" role="radiogroup" aria-label="Traditions and observances"></div>
+    </section>
+  </div>
+
+<style>
+.side{display:grid;gap:16px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.field{display:grid;gap:4px;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field>span{font-size:14px;color:var(--soft)}
+.field input,.field select,.field textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}
+.presets button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font-size:14px}
+.presets button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;min-height:44px;border:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.2}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+#snap{width:100%;font-size:22px;min-height:60px}
+</style>
+  <aside class="side" aria-label="Booth controls">
+    <div class="card">
+      <label class="field"><span>Message</span><input id="msg" maxlength="40" autocomplete="off"></label>
+      <div class="presets" id="presets" aria-label="Suggested messages"></div>
+      <label class="field"><span>Name or team (optional)</span><input id="sign" maxlength="40" placeholder="e.g. The Learning Design team" autocomplete="off"></label>
+      <div class="row">
+        <div class="field"><span>Shots</span>
+          <div class="seg" id="mode"><button data-m="single" aria-pressed="true">Single</button><button data-m="strip" aria-pressed="false">Strip of 3</button></div>
+        </div>
+        <label class="field"><span>Timer</span>
+          <select id="timer"><option value="0">None</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Look</span>
+          <select id="filt"><option value="none">Natural</option><option value="warm">Warm glow</option><option value="cool">Cool</option><option value="mono">Black and white</option></select>
+        </label>
+        <label class="chk"><input type="checkbox" id="mirror" checked> Mirror camera</label>
+      </div>
+    </div>
+    <button class="big" id="snap" disabled>Take photo</button>
+  </aside>
+</div>
+
+<style>
+.galh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.galh p{margin:0;color:var(--soft)}
+.shots{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.shot{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;display:grid;gap:8px;align-content:start}
+.shot img{width:100%;border-radius:8px;display:block;max-height:420px;object-fit:contain;background:var(--bg)}
+.shot div{display:flex;gap:8px}
+.shot button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px}
+.shot button.save{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:14px;color:var(--soft);text-align:center;margin:0}
+</style>
+<section class="band" aria-labelledby="galT">
+  <div class="galh"><h2 id="galT" style="font-size:32px">Your photos</h2><p id="galN">Photos you take appear here.</p></div>
+  <div class="shots" id="shots"></div>
+</section>
+
+<style>
+.season{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.season li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;align-items:start}
+.season .d{font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;line-height:1.3}
+.season h3{font-size:19px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.season p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.pill{font-family:Inter,sans-serif;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:light-dark(#ece4d3,#1f4a4f);color:var(--ink)}
+.pill.now{background:var(--accent);color:#fff}
+.season li.past{opacity:.75}
+@media(max-width:600px){.season li{grid-template-columns:minmax(0,1fr)}}
+.note{margin:14px 0 0;color:var(--soft);max-width:80ch;font-size:15px}
+.tips{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px}
+.tips div{border-top:4px solid var(--gold);padding-top:10px}
+.tips b{font-family:Fredoka,sans-serif;font-size:18px;font-weight:600;display:block;margin-bottom:2px}
+.tips p{margin:0;font-size:15px}
+</style>
+<section class="band" aria-labelledby="seaT">
+  <h2 id="seaT">This season around the world</h2>
+  <p class="lede">The end of the year means different things in different places. Here's what many colleagues are marking between November and March, in date order.</p>
+  <ol class="season" id="season"></ol>
+  <p class="note">Many of these follow lunar or lunisolar calendars, so the dates move every year. Plenty of important days fall at other times of year, including Nowruz, Holi, Vaisakhi, Passover, Easter, Vesak, Eid al-Adha, Juneteenth, Rosh Hashanah, Yom Kippur, Navratri and Día de los Muertos.</p>
+  <div class="tips">
+    <div><b>Not sure? Keep it warm</b><p>“Warm wishes” or “Happy holidays” works for everyone.</p></div>
+    <div><b>Ask, don't assume</b><p>Let colleagues tell you what they celebrate, or whether they celebrate at all, and use the greeting they use.</p></div>
+    <div><b>Mind time zones and time off</b><p>Some people are working while others are away, and some observances fall on regular workdays.</p></div>
+  </div>
+</section>
+
+<style>
+.prin{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.prin article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.prin h3{font-size:21px;margin-bottom:4px}
+.prin q{display:block;quotes:none;color:var(--soft);font-size:15px;margin-bottom:8px}
+.prin p{margin:0;font-size:15px}
+.prin article:nth-child(5n+1) h3{color:var(--accent)}
+.prin article:nth-child(5n+2) h3{color:light-dark(#a16300,#ffd23f)}
+.prin article:nth-child(5n+3) h3{color:light-dark(#0e6b72,#7fd1c7)}
+.prin article:nth-child(5n+4) h3{color:light-dark(#2a5db0,#8fb4ff)}
+.prin article:nth-child(5n+5) h3{color:light-dark(#b0186a,#ff8ccf)}
+</style>
+<section class="band" aria-labelledby="prT">
+  <h2 id="prT">Built on our GCC principles</h2>
+  <p class="lede">Global Culture &amp; Community builds one global culture where every employee can connect, collaborate, grow and contribute. Here's how each principle shows up in this booth.</p>
+  <div class="prin" id="prin"></div>
+</section>
+
+<style>
+.sug{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.sug{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.sug form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.sug textarea{min-height:88px;resize:vertical}
+.sug .small{font-size:14px;color:var(--soft);margin:8px 0 0}
+.ideas{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.ideas li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ideas b{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px}
+.ideas p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px}
+.chips small{color:var(--soft);margin-inline-start:6px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:12px 18px;border-radius:12px;max-width:min(92vw,520px);box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{border-top:4px solid var(--accent);margin-top:48px;padding:20px 0 32px;color:var(--soft);font-size:14px}
+</style>
+<section class="band" aria-labelledby="sgT">
+  <h2 id="sgT">Which tradition did we miss?</h2>
+  <p class="lede">Culture is strengthened through participation. Suggest a tradition, greeting or frame idea so the booth keeps growing.</p>
+  <div class="sug">
+    <form id="sugForm" novalidate>
+      <label class="field"><span>Tradition or idea</span><input id="sgName" maxlength="60" required placeholder="e.g. Las Posadas or Losar"></label>
+      <label class="field"><span>How it's celebrated, or the greeting to use (optional)</span><textarea id="sgNote" maxlength="200"></textarea></label>
+      <button class="big" id="sgBtn" style="width:100%">Add suggestion</button>
+      <p class="small" id="sgMsg">No names are attached, but everyone who opens this page can read suggestions, so please leave out personal details.</p>
+    </form>
+    <div>
+      <ul class="ideas" id="ideas"><li><p>Suggestions from colleagues appear here.</p></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="grT">
+  <h2 id="grT" style="font-size:28px">Greetings on the world frame</h2>
+  <p class="lede">The “Greetings of the world” frame scrolls these seasonal and new-year wishes, chosen to work for people of any faith or none.</p>
+  <ul class="chips" id="chips"></ul>
+</section>
+</main>
+<footer><div class="wrap">Brought to you by Global Culture &amp; Community. Photos stay on your device: nothing you take is uploaded or stored.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* Paste the booth's own web address (for example your GitHub Pages link) between the quotes below. */
+const BOOTH_URL='';
+const W=1200,H=900,TAU=Math.PI*2;
+const $=id=>document.getElementById(id);
+const cv=$('stage'),ctx=cv.getContext('2d'),video=$('vid');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const today=new Date();
+const NEXT=today.getMonth()>=9?today.getFullYear()+1:today.getFullYear();
+const THIS=NEXT-1;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const F=(w,s,f='Fredoka')=>`${w} ${s}px ${f}, "Noto Sans", system-ui, sans-serif`;
+const COLORS=['#ff5e4d','#ffd23f','#3ddc97','#4cc9f0','#f15bb5'];
+const GREET=[
+ ['Happy Holidays','English'],['Felices Fiestas','Spanish'],['Joyeuses Fêtes','French'],['Frohe Feiertage','German'],
+ ['Boas Festas','Portuguese'],['Buone Feste','Italian'],['Heri ya Mwaka Mpya','Swahili'],['节日快乐','Chinese'],
+ ['よいお年を','Japanese'],['즐거운 연말 보내세요','Korean'],['शुभकामनाएँ','Hindi'],['أطيب التمنيات','Arabic'],
+ ['חג שמח','Hebrew'],['С праздником','Russian'],['Mutlu Yıllar','Turkish'],['Selamat Tahun Baru','Indonesian & Malay'],
+ ['Manigong Bagong Taon','Filipino'],['Prettige feestdagen','Dutch'],['สวัสดีปีใหม่','Thai'],['Chúc mừng năm mới','Vietnamese'],
+ ['Καλή χρονιά','Greek'],['Gott nytt år','Swedish']];
+const conf=Array.from({length:140},(_,i)=>({x:rnd()*W,y:rnd()*H,w:6+rnd()*10,h:10+rnd()*14,v:60+rnd()*90,r:rnd()*6,c:COLORS[i%5]}));
+const sky=Array.from({length:70},()=>({x:rnd()*W,y:rnd()*330,r:1+rnd()*2.6,p:rnd()*6}));
+const seeds=Array.from({length:46},()=>({a:rnd()*TAU,d:Math.sqrt(rnd())*.66,s:.8+rnd()*.5}));
+const spark=Array.from({length:26},()=>({x:rnd()*W,y:rnd()<.5?rnd()*260:H-260+rnd()*200,r:5+rnd()*9,p:rnd()*6}));
+const moon=document.createElement('canvas');moon.width=moon.height=200;
+{const m=moon.getContext('2d');m.fillStyle='#ffd77a';m.beginPath();m.arc(100,100,78,0,TAU);m.fill();m.globalCompositeOperation='destination-out';m.beginPath();m.arc(134,80,68,0,TAU);m.fill()}
+
+/* drawing helpers */
+function text(c,s,x,y,size,color,o={}){
+  if(!s)return;
+  const {w='600',f='Fredoka',max=W-140,shadow=true}=o;
+  c.save();c.textAlign='center';c.textBaseline='middle';
+  let z=size;c.font=F(w,z,f);
+  while(c.measureText(s).width>max&&z>14){z-=2;c.font=F(w,z,f)}
+  if(shadow){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=14;c.shadowOffsetY=3}
+  c.fillStyle=color;c.fillText(s,x,y);c.restore();
+}
+function shadeTop(c,h,a,rgb='0,0,0'){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);c.fillStyle=g;c.fillRect(0,0,W,h)}
+function shadeBot(c,h,a,rgb='0,0,0'){const g=c.createLinearGradient(0,H-h,0,H);g.addColorStop(0,`rgba(${rgb},0)`);g.addColorStop(1,`rgba(${rgb},${a})`);c.fillStyle=g;c.fillRect(0,H-h,W,h)}
+function flame(c,x,y,s,t,i){
+  const f=1+.12*Math.sin(t*9+i*2.1)+.06*Math.sin(t*13+i);
+  c.save();c.translate(x,y);c.scale(1,f);c.shadowColor='#ffb703';c.shadowBlur=18*s;
+  const g=c.createRadialGradient(0,-7*s,1,0,-7*s,14*s);g.addColorStop(0,'#fffbe6');g.addColorStop(.5,'#ffd23f');g.addColorStop(1,'#ff7b00');
+  c.fillStyle=g;c.beginPath();c.moveTo(0,-24*s);c.quadraticCurveTo(10*s,-6*s,0,2*s);c.quadraticCurveTo(-10*s,-6*s,0,-24*s);c.fill();c.restore();
+}
+function star5(c,x,y,r,col){c.save();c.translate(x,y);c.fillStyle=col;c.beginPath();for(let i=0;i<10;i++){const q=i%2?r*.45:r,a=i*Math.PI/5-Math.PI/2;c.lineTo(Math.cos(a)*q,Math.sin(a)*q)}c.closePath();c.fill();c.restore()}
+function sparkle(c,x,y,r,col,a){c.save();c.globalAlpha=a;c.translate(x,y);c.fillStyle=col;c.beginPath();c.moveTo(0,-r);c.quadraticCurveTo(0,0,r,0);c.quadraticCurveTo(0,0,0,r);c.quadraticCurveTo(0,0,-r,0);c.quadraticCurveTo(0,0,0,-r);c.fill();c.restore()}
+function star8(c,x,y,r,col){c.save();c.translate(x,y);c.strokeStyle=col;c.lineWidth=2.5;[0,Math.PI/4].forEach(a=>{c.save();c.rotate(a);c.strokeRect(-r,-r,2*r,2*r);c.restore()});c.restore()}
+function lantern(c,x,len,col,t,i){
+  const cy=len+80;c.save();c.translate(x,0);c.rotate(.07*Math.sin(t*1.2+i));
+  c.strokeStyle='#d9b26a';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,len);c.stroke();
+  c.save();c.shadowColor=col;c.shadowBlur=45;const g=c.createRadialGradient(0,cy,8,0,cy,72);g.addColorStop(0,'#fff3c4');g.addColorStop(.45,col);g.addColorStop(1,col);
+  c.fillStyle=g;c.beginPath();c.ellipse(0,cy,72,70,0,0,TAU);c.fill();c.restore();
+  c.strokeStyle='rgba(0,0,0,.22)';c.lineWidth=2;[24,48].forEach(r=>{c.beginPath();c.ellipse(0,cy,r,70,0,0,TAU);c.stroke()});
+  c.fillStyle='#d4a72c';c.fillRect(-28,cy-76,56,12);c.fillRect(-28,cy+64,56,12);
+  c.strokeStyle='#d4a72c';for(let j=-8;j<=8;j+=4){c.beginPath();c.moveTo(j/2,cy+76);c.lineTo(j,cy+126);c.stroke()}
+  c.restore();
+}
+function fanous(c,x,len,glow,t,i){
+  c.save();c.translate(x,0);c.rotate(.06*Math.sin(t*1.1+i));
+  c.strokeStyle='#d4af37';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,len);c.stroke();c.translate(0,len);
+  c.fillStyle='#d4af37';c.beginPath();c.moveTo(0,0);c.lineTo(22,28);c.lineTo(-22,28);c.closePath();c.fill();c.fillRect(-30,28,60,8);
+  const body=()=>{c.beginPath();c.moveTo(-30,36);c.lineTo(30,36);c.lineTo(42,90);c.lineTo(30,146);c.lineTo(-30,146);c.lineTo(-42,90);c.closePath()};
+  c.save();c.shadowColor=glow;c.shadowBlur=42;const g=c.createLinearGradient(0,36,0,146);g.addColorStop(0,'#fff1c1');g.addColorStop(1,glow);c.fillStyle=g;body();c.fill();c.restore();
+  c.strokeStyle='#b8860b';c.lineWidth=3;body();c.stroke();
+  c.beginPath();[-14,14].forEach(k=>{c.moveTo(k,36);c.lineTo(k*1.4,90);c.lineTo(k,146)});c.moveTo(-42,90);c.lineTo(42,90);c.stroke();
+  c.fillStyle='#d4af37';c.fillRect(-30,146,60,8);c.beginPath();c.moveTo(-18,154);c.lineTo(18,154);c.lineTo(0,176);c.closePath();c.fill();
+  c.restore();
+}
+function marigold(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.strokeStyle='rgba(150,60,0,.35)';c.lineWidth=2;c.beginPath();c.arc(x,y,r*.55,0,TAU);c.stroke()}
+function leaf(c,x,y,a){c.save();c.translate(x,y);c.rotate(a);c.fillStyle='#2e7d32';c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(12,14,0,34);c.quadraticCurveTo(-12,14,0,0);c.fill();c.restore()}
+function diya(c,x,y,t,i){
+  c.save();c.translate(x,y);
+  c.fillStyle='#a8481a';c.beginPath();c.ellipse(0,0,36,20,0,0,Math.PI);c.closePath();c.fill();
+  c.fillStyle='#d9733a';c.beginPath();c.ellipse(0,0,36,7,0,0,TAU);c.fill();
+  c.fillStyle='#ffd23f';[-18,0,18].forEach(k=>{c.beginPath();c.arc(k,10,3,0,TAU);c.fill()});
+  c.restore();flame(c,x+10,y-3,1.05,t,i);
+}
+function rangoli(c,x,y,R,t){
+  c.save();c.translate(x,y);c.rotate(t*.08);
+  const cols=['#d81b60','#ff8f00','#fdd835','#00897b'];
+  cols.forEach((col,ring)=>{const r=R*(1-ring*.22);for(let k=0;k<8;k++){c.save();c.rotate(k*TAU/8+ring*.39);c.fillStyle=col;c.beginPath();c.ellipse(0,-r*.62,r*.16,r*.36,0,0,TAU);c.fill();c.restore()}});
+  c.fillStyle='#fff';c.beginPath();c.arc(0,0,R*.14,0,TAU);c.fill();
+  for(let k=0;k<16;k++){const a=k*TAU/16;c.beginPath();c.arc(Math.cos(a)*R*1.04,Math.sin(a)*R*1.04,4,0,TAU);c.fill()}
+  c.restore();
+}
+function tree(c,x,y,h,t){
+  const w=h*.66;c.fillStyle='#5d3a1a';c.fillRect(x-h*.06,y-h*.13,h*.12,h*.13);
+  c.fillStyle='#1e7a46';
+  for(let k=0;k<3;k++){const yb=y-h*.12-k*h*.22,ya=yb-h*.38,hw=w/2*(1-k*.25);c.beginPath();c.moveTo(x,ya);c.lineTo(x+hw,yb);c.lineTo(x-hw,yb);c.closePath();c.fill()}
+  [[-.18,-.2,'#e63946'],[.16,-.27,'#ffd23f'],[-.09,-.45,'#4cc9f0'],[.12,-.52,'#e63946'],[-.04,-.7,'#ffd23f'],[.22,-.16,'#4cc9f0'],[0,-.33,'#f15bb5']].forEach(([dx,dy,col],i)=>{
+    c.save();c.globalAlpha=.75+.25*Math.sin(t*3+i);c.shadowColor=col;c.shadowBlur=14;c.fillStyle=col;c.beginPath();c.arc(x+dx*h,y+dy*h,h*.035,0,TAU);c.fill();c.restore()});
+  c.save();c.shadowColor='#ffd23f';c.shadowBlur=20;star5(c,x,y-h*.95,h*.08,'#ffd23f');c.restore();
+}
+function bauble(c,x,len,col,t,i){c.save();c.translate(x,0);c.rotate(.05*Math.sin(t*1.3+i));c.strokeStyle='#e9d8a6';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,len);c.stroke();c.fillStyle='#d4a72c';c.fillRect(-8,len,16,10);c.fillStyle=col;c.beginPath();c.arc(0,len+36,28,0,TAU);c.fill();c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.arc(-9,len+27,8,0,TAU);c.fill();c.restore()}
+function pom(c,x,y,r,cut){
+  c.save();c.translate(x,y);c.fillStyle='#b5172b';
+  c.beginPath();c.moveTo(-r*.25,-r*.9);c.lineTo(-r*.32,-r*1.25);c.lineTo(-r*.1,-r*1.05);c.lineTo(0,-r*1.3);c.lineTo(r*.1,-r*1.05);c.lineTo(r*.32,-r*1.25);c.lineTo(r*.25,-r*.9);c.closePath();c.fill();
+  c.beginPath();c.arc(0,0,r,0,TAU);c.fill();
+  if(cut){c.fillStyle='#f7d9c4';c.beginPath();c.arc(0,0,r*.82,0,TAU);c.fill();c.fillStyle='#e0233f';seeds.forEach(s=>{c.beginPath();c.ellipse(Math.cos(s.a)*s.d*r,Math.sin(s.a)*s.d*r,r*.07*s.s,r*.09*s.s,s.a,0,TAU);c.fill()})}
+  else{c.fillStyle='rgba(255,255,255,.18)';c.beginPath();c.arc(-r*.35,-r*.3,r*.25,0,TAU);c.fill()}
+  c.restore();
+}
+function blossom(c,x,y,r){c.fillStyle='#ffb3c6';for(let k=0;k<5;k++){const a=k*TAU/5;c.beginPath();c.arc(x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,r*.5,0,TAU);c.fill()}c.fillStyle='#ffd23f';c.beginPath();c.arc(x,y,r*.28,0,TAU);c.fill()}
+function branch(c,x0,y0,x1,y1,flip){c.strokeStyle='#4a2c1a';c.lineWidth=8;c.lineCap='round';c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo((x0+x1)/2+(flip?-40:40),(y0+y1)/2+40,x1,y1);c.stroke();[[.25,0],[.5,1],[.72,0],[.92,1]].forEach(([p,s])=>{const x=x0+(x1-x0)*p,y=y0+(y1-y0)*p+30*Math.sin(p*Math.PI);blossom(c,x+(s?14:-14),y,16)})}
+
+/* frames */
+const TPL=[
+ {id:'world',g:'A',name:'Greetings of the world',when:'For everyone',info:'Seasonal and new-year wishes in 22 languages, chosen to work for people of any faith or none.',msgs:['Warm wishes, everywhere',"Season's greetings",'Happy holidays, however you celebrate'],bg:'#2a5db0',draw(c,t,o){
+   const top=100,bot=180,side=34,ink=['#0d3b3e','#c62f20','#1d6fa5','#b0186a','#7a5200'];
+   c.fillStyle='#f6f0e4';c.fillRect(0,0,W,top);c.fillRect(0,H-bot,W,bot);c.fillRect(0,0,side,H);c.fillRect(W-side,0,side,H);
+   c.strokeStyle='#ff5e4d';c.lineWidth=6;c.strokeRect(side,top,W-2*side,H-top-bot);
+   c.save();c.beginPath();c.rect(0,0,W,top);c.clip();c.font=F('600',34);c.textBaseline='middle';c.textAlign='left';
+   const ws=GREET.map(g=>c.measureText(g[0]).width+64),total=ws.reduce((a,b)=>a+b,0);
+   let x=-((t*45)%total);
+   while(x<W){GREET.forEach((g,i)=>{if(x<W&&x+ws[i]>0){c.fillStyle=ink[i%5];c.fillText(g[0],x,top/2+2);c.fillStyle='#e0a100';c.beginPath();c.arc(x+ws[i]-32,top/2,5,0,TAU);c.fill()}x+=ws[i]})}
+   c.restore();
+   text(c,o.msg,W/2,o.sign?H-bot+70:H-bot/2,70,'#0d3b3e',{shadow:false});text(c,o.sign,W/2,H-46,32,'#c62f20',{shadow:false});
+ }},
+ {id:'community',g:'A',name:'One global community',when:'For everyone · GCC',info:'Our three pillars, Culture, Community and Connection, for teams spread across regions and time zones.',msgs:['One global community','Culture · Community · Connection','Better together, across every time zone'],bg:'#0d3b3e',draw(c,t,o){
+   const b=26,bot=150;c.fillStyle='#0d3b3e';c.fillRect(0,0,W,b);c.fillRect(0,H-bot,W,bot);c.fillRect(0,0,b,H);c.fillRect(W-b,0,b,H);
+   shadeTop(c,200,.35);
+   const N=[[90,80],[290,46],[520,96],[720,40],[940,88],[1120,52]],cols=['#ff8a7a','#ffd23f','#7fd1c7','#8fb4ff','#ff8ccf','#ffd23f'];
+   c.save();c.lineWidth=3;c.setLineDash([10,10]);c.lineDashOffset=-t*30;
+   for(let i=0;i<N.length-1;i++){[[i,i+1],[i,i+2]].forEach(([a,z])=>{if(!N[z])return;const[x0,y0]=N[a],[x1,y1]=N[z];c.strokeStyle=cols[a];c.globalAlpha=z-a>1?.55:.95;c.beginPath();c.moveTo(x0,y0);c.quadraticCurveTo((x0+x1)/2,Math.min(y0,y1)-(z-a)*30,x1,y1);c.stroke()})}
+   c.restore();
+   N.forEach(([x,y],i)=>{c.fillStyle='#fff';c.beginPath();c.arc(x,y,13,0,TAU);c.fill();c.fillStyle=cols[i];c.beginPath();c.arc(x,y,9,0,TAU);c.fill()});
+   const gx=110,gy=H-bot/2,r=50;c.strokeStyle='#7fd1c7';c.lineWidth=3;c.beginPath();c.arc(gx,gy,r,0,TAU);c.stroke();
+   for(let k=0;k<3;k++){const p=((t*.3+k/3)%1)*Math.PI;c.beginPath();c.ellipse(gx,gy,Math.abs(Math.cos(p))*r,r,0,0,TAU);c.stroke()}
+   [-.5,0,.5].forEach(k=>{const yy=gy+k*r,hw=Math.sqrt(r*r-(k*r)**2);c.beginPath();c.moveTo(gx-hw,yy);c.lineTo(gx+hw,yy);c.stroke()});
+   c.save();c.globalAlpha=.85;[['#ff8a7a',-16,8],['#ffd23f',16,8],['#7fd1c7',0,-18]].forEach(([col,dx,dy])=>{c.fillStyle=col;c.beginPath();c.arc(W-110+dx,gy+dy,24,0,TAU);c.fill()});c.restore();
+   text(c,o.msg,W/2,o.sign?gy-22:gy,60,'#fff',{shadow:false,max:W-400});text(c,o.sign,W/2,H-36,30,'#ffd23f',{shadow:false,max:W-400});
+ }},
+ {id:'ny',g:'A',name:`Hello ${NEXT}`,when:'Dec 31 – Jan 1',info:'New Year on the Gregorian calendar, from Hogmanay to Ōmisoka. Many cultures also celebrate other new years: Lunar New Year, Nowruz, Rosh Hashanah, the Islamic New Year, Songkran and Vaisakhi among them.',msgs:[`Hello ${NEXT}`,'Happy New Year','Feliz Año Nuevo','Bonne année','あけましておめでとうございます'],bg:'#1c1433',draw(c,t,o){
+   shadeTop(c,200,.35);shadeBot(c,320,.75);
+   [[170,150,0],[W-170,170,.5],[W/2,95,.25]].forEach(([fx,fy,k])=>{const p=(t*.5+k)%1,r=30+120*p;c.save();c.globalAlpha=1-p;c.lineWidth=3;
+     for(let i=0;i<20;i++){const a=i/20*TAU,col=COLORS[(i+Math.round(k*4))%5];c.strokeStyle=col;c.fillStyle=col;c.beginPath();c.moveTo(fx+Math.cos(a)*r*.55,fy+Math.sin(a)*r*.55);c.lineTo(fx+Math.cos(a)*r,fy+Math.sin(a)*r);c.stroke();c.beginPath();c.arc(fx+Math.cos(a)*r,fy+Math.sin(a)*r,4,0,TAU);c.fill()}
+     c.restore()});
+   conf.forEach(p=>{const y=(p.y+t*p.v)%H;if(y>H*.22&&y<H*.66&&p.x>W*.22&&p.x<W*.78)return;c.save();c.translate(p.x+Math.sin(t+p.r)*12,y);c.rotate(p.r+t*2);c.fillStyle=p.c;c.fillRect(-p.w/2,-p.h/2,p.w,p.h);c.restore()});
+   const g=c.createLinearGradient(0,H-220,0,H-80);g.addColorStop(0,'#fff6c2');g.addColorStop(.5,'#ffd23f');g.addColorStop(1,'#e09a00');
+   text(c,o.msg,W/2,o.sign?H-150:H-110,120,g,{w:'700'});text(c,o.sign,W/2,H-56,36,'#fff');
+ }},
+ {id:'sun',g:'A',name:'Summer holidays',when:'Southern Hemisphere',info:"December is summer south of the equator. This one's for colleagues in places like Australia, New Zealand, South Africa, Brazil, Chile and Argentina.",msgs:['Greetings from the sunny side','Happy summer holidays','Sun, sea and a well-earned break'],bg:'#0e7f96',draw(c,t,o){
+   const sx=W-170,sy=160;
+   c.save();c.translate(sx,sy);c.rotate(t*.2);c.fillStyle='rgba(255,200,60,.9)';for(let i=0;i<14;i++){c.rotate(TAU/14);c.beginPath();c.moveTo(-12,-95);c.lineTo(0,-140);c.lineTo(12,-95);c.fill()}c.restore();
+   c.save();c.shadowColor='#ffb300';c.shadowBlur=40;c.fillStyle='#ffd23f';c.beginPath();c.arc(sx,sy,80,0,TAU);c.fill();c.restore();
+   [['#2cc3d6',200,0],['#0e8fa8',160,1.3],['#0d6e86',120,2.4]].forEach(([col,h,ph])=>{c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=15)c.lineTo(x,H-h+12*Math.sin(x/70+t*1.4+ph));c.lineTo(W,H);c.fill()});
+   c.strokeStyle='#ff9f43';c.lineWidth=30;c.strokeRect(15,15,W-30,H-30);
+   text(c,o.msg,W/2,o.sign?H-100:H-72,62,'#fff');text(c,o.sign,W/2,H-52,30,'#ffe9a8');
+ }},
+ {id:'rest',g:'A',name:'Rest and recharge',when:'For everyone',info:"Not everyone celebrates, and plenty of people work while others are off. This frame is for rest, time off, or simply a breather.",msgs:[`Rest well, see you in ${NEXT}`,'Out recharging','Taking time to breathe'],bg:'#3d5a80',draw(c,t,o){
+   shadeBot(c,320,.3);
+   c.save();c.shadowColor='#ffd8a8';c.shadowBlur=50;c.fillStyle='#ffe2b8';c.beginPath();c.arc(170,150,68,0,TAU);c.fill();c.restore();
+   c.strokeStyle='#33415c';c.lineWidth=3;c.lineCap='round';
+   for(let i=0;i<3;i++){const x=(320+t*22+i*90)%(W+60)-30,y=130+i*28+6*Math.sin(t*2+i);c.beginPath();c.moveTo(x-14,y-6);c.quadraticCurveTo(x-7,y-11,x,y);c.quadraticCurveTo(x+7,y-11,x+14,y-6);c.stroke()}
+   [['#a9c5bd',190,0],['#5f8c85',130,2]].forEach(([col,h,ph])=>{c.fillStyle=col;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=20)c.lineTo(x,H-h+26*Math.sin(x/210+ph)+10*Math.sin(x/80));c.lineTo(W,H);c.fill()});
+   c.strokeStyle='#fff7ec';c.lineWidth=24;c.beginPath();c.roundRect?c.roundRect(12,12,W-24,H-24,40):c.rect(12,12,W-24,H-24);c.stroke();
+   text(c,o.msg,W/2,o.sign?H-110:H-80,66,'#fff');text(c,o.sign,W/2,H-54,32,'#fff7ec');
+ }},
+ {id:'thanks',g:'A',name:'Year of gratitude',when:'For everyone',info:'A thank-you to the people who made the year, no holiday required.',msgs:[`Thank you, ${THIS}`,'Grateful for this team','Thank you, team'],bg:'#2b2b2b',draw(c,t,o){
+   const s=48,b=220;c.fillStyle='#fffdf8';c.fillRect(0,0,W,s);c.fillRect(0,H-b,W,b);c.fillRect(0,0,s,H);c.fillRect(W-s,0,s,H);
+   c.strokeStyle='rgba(0,0,0,.12)';c.lineWidth=2;c.strokeRect(s,s,W-2*s,H-s-b);
+   [[150,-.22],[W-150,.22]].forEach(([x,a])=>{c.save();c.translate(x,38);c.rotate(a);c.fillStyle='rgba(255,210,63,.6)';c.fillRect(-80,-20,160,40);c.restore()});
+   [[110,H-150,16],[W-110,H-160,20],[W-175,H-72,11],[175,H-62,11]].forEach(([x,y,r])=>star5(c,x,y,r,'#e0a100'));
+   text(c,o.msg,W/2,o.sign?H-b/2-24:H-b/2,94,'#2b2b2b',{f:'Caveat',w:'700',shadow:false,max:W-380});
+   text(c,o.sign,W/2,H-54,46,'#c62f20',{f:'Caveat',w:'600',shadow:false,max:W-380});
+ }},
+ {id:'diwali',g:'B',name:'Diwali',when:'Nov 6–10, 2026 · main day Nov 8',info:'The festival of lights, celebrating the victory of light over darkness, with diyas (oil lamps), rangoli, sweets and family gatherings. Hindus honor Lakshmi, Jains mark Mahavira’s nirvana, and Sikhs celebrate Bandi Chhor Divas at the same time.',msgs:['Happy Diwali','Shubh Deepavali','शुभ दीपावली'],bg:'#7a2e0e',draw(c,t,o){
+   shadeTop(c,230,.4);shadeBot(c,320,.78);
+   const y=x=>22+34*Math.sin(Math.PI*(x%240)/240);
+   for(let x=0,i=0;x<=W;x+=22,i++)marigold(c,x,y(x),13,i%2?'#ffc300':'#ff8c00');
+   for(let x=120,j=0;x<W;x+=240,j++){const y0=y(x);[1,2,3].forEach(k=>marigold(c,x,y0+k*24,11,(k+j)%2?'#ffc300':'#ff8c00'));leaf(c,x,y0+86,0)}
+   rangoli(c,0,H,150,t);rangoli(c,W,H,150,-t);
+   for(let k=0;k<7;k++)diya(c,W/2+(k-3)*92,H-40,t,k);
+   text(c,o.msg,W/2,o.sign?H-185:H-150,84,'#ffd166',{max:W-420});text(c,o.sign,W/2,H-118,32,'#fff',{max:W-420});
+ }},
+ {id:'hanukkah',g:'B',name:'Hanukkah',when:'Dec 4–12, 2026 · begins at sundown',info:'The Jewish Festival of Lights: eight nights, with one more candle lit on the menorah each night, plus latkes, sufganiyot and dreidel games.',msgs:['Happy Hanukkah','Chag Chanukah Sameach','חג חנוכה שמח'],bg:'#123a7a',draw(c,t,o){
+   shadeTop(c,320,.62,'8,24,64');shadeBot(c,270,.75,'8,24,64');
+   spark.forEach(s=>sparkle(c,s.x,s.y,s.r,s.p>3?'#bcd7ff':'#ffffff',.35+.45*Math.abs(Math.sin(t*1.5+s.p))));
+   const cx=W/2,Y0=118,sp=54,lw=7;
+   c.save();c.strokeStyle='#dfe7f2';c.lineWidth=lw;c.lineCap='round';
+   for(let k=1;k<=4;k++){c.beginPath();c.ellipse(cx,Y0,k*sp,k*sp*.42,0,0,Math.PI);c.stroke()}
+   const bot=Y0+4*sp*.42;c.beginPath();c.moveTo(cx,Y0-34);c.lineTo(cx,bot+20);c.stroke();
+   c.fillStyle='#dfe7f2';c.beginPath();c.ellipse(cx,bot+26,74,11,0,0,TAU);c.fill();c.restore();
+   const pos=[-4,-3,-2,-1,1,2,3,4].map(k=>[cx+k*sp,Y0]);pos.splice(4,0,[cx,Y0-34]);
+   pos.forEach(([x,b],i)=>{c.fillStyle='#dfe7f2';c.fillRect(x-12,b-6,24,8);c.fillStyle=i%2?'#8ec5ff':'#ffffff';c.fillRect(x-6,b-44,12,38);flame(c,x,b-46,1,t,i)});
+   text(c,o.msg,W/2,o.sign?H-125:H-92,84,'#ffffff');text(c,o.sign,W/2,H-58,34,'#a9cbff');
+ }},
+ {id:'solstice',g:'B',name:'Solstice, Yalda and Dongzhi',when:'Dec 21–22, 2026',info:"The longest night north of the equator, and the longest day south of it. Many mark it: Yalda Night (evening of Dec 21) in Iran, Afghanistan, Central Asia and the diaspora, with pomegranates, watermelon and Hafez poetry; Dongzhi (Dec 22) across East Asia with tangyuan or dumplings; and Yule, observed by many Pagans and others.",msgs:['Happy solstice','Yalda mobarak','Happy Dongzhi','Welcome back, light'],bg:'#1b2459',draw(c,t,o){
+   shadeTop(c,440,.88,'12,18,58');shadeBot(c,260,.7);
+   sky.forEach(s=>{c.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.2+s.p));c.fillStyle='#fff';c.beginPath();c.arc(s.x,s.y,s.r,0,TAU);c.fill()});c.globalAlpha=1;
+   c.save();c.shadowColor='#f4f1de';c.shadowBlur=50;c.fillStyle='#f4f1de';c.beginPath();c.arc(180,140,60,0,TAU);c.fill();c.restore();
+   c.fillStyle='rgba(0,0,0,.08)';[[-18,-10,12],[16,14,9],[8,-22,6]].forEach(([dx,dy,r])=>{c.beginPath();c.arc(180+dx,140+dy,r,0,TAU);c.fill()});
+   pom(c,110,H-115,68,false);pom(c,W-120,H-110,70,true);
+   text(c,o.msg,W/2,o.sign?H-120:H-90,78,'#fff',{max:W-420});text(c,o.sign,W/2,H-58,32,'#ffc9b9',{max:W-420});
+ }},
+ {id:'christmas',g:'B',name:'Christmas',when:'Dec 25 · Jan 7 for many Orthodox Christians',info:'A Christian celebration of the birth of Jesus, also marked culturally by many people around the world.',msgs:['Merry Christmas','Happy Christmas','Feliz Navidad','Joyeux Noël'],bg:'#7a1e2c',draw(c,t,o){
+   shadeTop(c,260,.4);shadeBot(c,300,.75);
+   [[140,70,'#e63946'],[330,130,'#ffd23f'],[870,110,'#4cc9f0'],[1060,60,'#e63946']].forEach(([x,l,col],i)=>bauble(c,x,l,col,t,i));
+   tree(c,120,H-18,330,t);tree(c,W-120,H-18,300,t+1);
+   text(c,o.msg,W/2,o.sign?H-120:H-90,82,'#fff',{max:W-460});text(c,o.sign,W/2,H-56,32,'#ffd23f',{max:W-460});
+ }},
+ {id:'kwanzaa',g:'B',name:'Kwanzaa',when:'Dec 26, 2026 – Jan 1, 2027',info:'A week-long African American and Pan-African celebration of heritage, family and community, built around seven principles (the Nguzo Saba), with one candle lit on the kinara each night.',msgs:['Joyous Kwanzaa','Heri za Kwanzaa','Happy Kwanzaa'],bg:'#1b4332',draw(c,t,o){
+   shadeTop(c,280,.5);shadeBot(c,260,.72);
+   ['#c1121f','#111111','#2d6a4f'].forEach((col,i)=>{c.fillStyle=col;c.fillRect(i*18,0,18,H);c.fillRect(W-(i+1)*18,0,18,H)});
+   c.fillStyle='#f4c430';c.fillRect(54,0,4,H);c.fillRect(W-58,0,4,H);
+   const cx=W/2,by=210,cols=['#c1121f','#c1121f','#c1121f','#111111','#2d6a4f','#2d6a4f','#2d6a4f'];
+   c.fillStyle='#6b3e1e';c.fillRect(cx-260,by,520,22);c.fillRect(cx-120,by+22,240,14);
+   cols.forEach((col,i)=>{const x=cx+(i-3)*74,h=i===3?96:76;c.fillStyle='#8a5a2b';c.fillRect(x-15,by-12,30,12);c.fillStyle=col;c.fillRect(x-10,by-12-h,20,h);if(i===3){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.strokeRect(x-10,by-12-h,20,h)}flame(c,x,by-14-h,1,t,i)});
+   text(c,o.msg,W/2,o.sign?H-125:H-92,84,'#fff',{max:W-200});text(c,o.sign,W/2,H-58,32,'#f4c430',{max:W-200});
+ }},
+ {id:'lunar',g:'B',name:'Lunar New Year',when:'Feb 6, 2027 · Year of the Goat',info:'Celebrated as Spring Festival in China, Seollal in Korea and Tết in Vietnam, among others. Festivities run to the Lantern Festival on Feb 20.',msgs:['Happy Lunar New Year','新年快乐','새해 복 많이 받으세요','Chúc mừng năm mới'],bg:'#8b0000',draw(c,t,o){
+   shadeTop(c,330,.4);shadeBot(c,280,.75,'60,0,0');
+   [[110,110],[300,40],[900,60],[1090,120]].forEach(([x,l],i)=>lantern(c,x,l,'#d62828',t,i));
+   branch(c,26,H-260,240,H-460,false);branch(c,W-26,H-260,W-240,H-460,true);
+   c.strokeStyle='#ffd23f';c.lineWidth=4;c.strokeRect(16,16,W-32,H-32);c.lineWidth=2;c.strokeRect(28,28,W-56,H-56);
+   text(c,'Year of the Goat · '+NEXT,W/2,o.sign?H-200:H-170,28,'#ffe9a8');
+   text(c,o.msg,W/2,o.sign?H-130:H-96,80,'#ffd23f',{max:W-260});text(c,o.sign,W/2,H-62,32,'#fff',{max:W-260});
+ }},
+ {id:'ramadan',g:'B',name:'Ramadan and Eid',when:'Expected Feb 8 – Mar 9/10, 2027',info:'Islamic dates follow the lunar calendar and move about 11 days earlier each year, so none fall at year-end right now. Ramadan, a month of fasting, reflection and community, is expected to begin around Feb 8, 2027, with Eid al-Fitr around Mar 9–10, confirmed by moon sighting.',msgs:['Ramadan Kareem','Ramadan Mubarak','Eid Mubarak','عيد مبارك'],bg:'#0b3b4f',draw(c,t,o){
+   shadeTop(c,360,.82,'6,28,54');shadeBot(c,280,.78,'6,28,54');
+   [[W-330,90,14],[W-90,250,10],[W-400,210,8],[W-60,70,9],[420,60,9]].forEach(([x,y,r],i)=>{c.save();c.globalAlpha=.6+.4*Math.abs(Math.sin(t*1.4+i));star5(c,x,y,r,'#ffe9a8');c.restore()});
+   c.save();c.shadowColor='#ffd77a';c.shadowBlur=30;c.drawImage(moon,W-280,40,190,190);c.restore();
+   fanous(c,110,70,'#ff9f1c',t,0);fanous(c,280,20,'#2ec4b6',t,1);fanous(c,470,110,'#e76f51',t,2);
+   for(let x=60;x<W;x+=70)star8(c,x,H-26,11,'rgba(212,175,55,.9)');
+   text(c,o.msg,W/2,o.sign?H-140:H-104,84,'#ffe8a3');text(c,o.sign,W/2,H-74,32,'#fff');
+ }}
+];
+
+const FILTERS={none:'none',warm:'saturate(1.2) contrast(1.05) sepia(.18) brightness(1.04)',cool:'saturate(.9) hue-rotate(-8deg) brightness(1.06) contrast(1.05)',mono:'grayscale(1) contrast(1.12)'};
+const ALLMSG=new Set(TPL.flatMap(t=>t.msgs));
+let cur=0,src=null,stream=null,busy=false,mode='single',lastT=1,dl=null,db=null;
+const shots=[];
+const inClaude=!!(window.claude&&typeof window.claude.use==='function');
+
+function placeholder(c){const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#2b6f73');g.addColorStop(1,'#a8556a');c.fillStyle=g;c.fillRect(0,0,W,H);c.fillStyle='rgba(255,255,255,.22)';c.beginPath();c.arc(W/2,H*.44,120,0,TAU);c.fill();c.beginPath();c.ellipse(W/2,H*.98,270,210,0,Math.PI,TAU);c.fill()}
+function drawPhoto(c){
+  const isV=src===video,sw=isV?video.videoWidth:src&&src.naturalWidth,sh=isV?video.videoHeight:src&&src.naturalHeight;
+  if(!sw){placeholder(c);return}
+  const k=Math.max(W/sw,H/sh),dw=sw*k,dh=sh*k;
+  c.save();if(isV&&$('mirror').checked){c.translate(W,0);c.scale(-1,1)}
+  c.filter=FILTERS[$('filt').value]||'none';c.drawImage(src,(W-dw)/2,(H-dh)/2,dw,dh);c.restore();
+}
+const opts=()=>({msg:$('msg').value.trim(),sign:$('sign').value.trim()});
+function render(c,t){c.clearRect(0,0,W,H);drawPhoto(c);c.save();TPL[cur].draw(c,t,opts());c.restore()}
+function loop(ts){lastT=RM?1.2:ts/1000;render(ctx,lastT);requestAnimationFrame(loop)}
+
+function drawPresets(){
+  const m=$('msg').value.trim();
+  $('presets').innerHTML=TPL[cur].msgs.map((s,i)=>`<button type="button" data-p="${i}" aria-pressed="${s===m}">${s}</button>`).join('');
+}
+function pick(i){
+  cur=i;const t=TPL[i],m=$('msg').value.trim();
+  if(!m||ALLMSG.has(m))$('msg').value=t.msgs[0];
+  $('infoT').textContent=t.name;$('infoW').textContent=t.when;$('infoD').textContent=t.info;
+  document.querySelectorAll('.tpl').forEach(b=>{const on=+b.dataset.i===i;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1});
+  drawPresets();
+}
+function buildPicker(){
+  const off=document.createElement('canvas');off.width=W;off.height=H;const oc=off.getContext('2d');
+  const sm=document.createElement('canvas');sm.width=320;sm.height=240;const sc=sm.getContext('2d');
+  const card=(t,i)=>{placeholder(oc);oc.save();t.draw(oc,1.2,{msg:t.msgs[0],sign:''});oc.restore();sc.drawImage(off,0,0,320,240);
+    return `<button class="tpl" role="radio" aria-checked="false" data-i="${i}"><img alt="" src="${sm.toDataURL('image/jpeg',.8)}"><span>${t.name}</span><small>${t.when}</small></button>`};
+  $('tplA').innerHTML=TPL.map((t,i)=>t.g==='A'?card(t,i):'').join('');
+  $('tplB').innerHTML=TPL.map((t,i)=>t.g==='B'?card(t,i):'').join('');
+  pick(cur);
+}
+['tplA','tplB'].forEach(id=>{
+  $(id).addEventListener('click',e=>{const b=e.target.closest('.tpl');if(b)pick(+b.dataset.i)});
+  $(id).addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const all=[...document.querySelectorAll('.tpl')],at=all.findIndex(b=>+b.dataset.i===cur),nb=all[(at+d+all.length)%all.length];pick(+nb.dataset.i);nb.focus()});
+});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('msg').value=TPL[cur].msgs[+b.dataset.p];drawPresets()});
+$('msg').addEventListener('input',drawPresets);
+$('msg').addEventListener('change',()=>{if(!$('msg').value.trim()){$('msg').value=TPL[cur].msgs[0];drawPresets()}});
+$('chips').innerHTML=GREET.map(g=>`<li><span>${g[0]}</span><small>${g[1]}</small></li>`).join('');
+
+/* camera and photo */
+function ready(on){$('gate').hidden=on;$('snap').disabled=!on||busy;$('camToggle').hidden=!stream}
+async function startCam(){
+  $('camMsg').textContent='';
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw {name:'NoSupport'};
+    stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:960},facingMode:'user'},audio:false});
+    video.srcObject=stream;await video.play();src=video;ready(true);
+    $('srcNote').textContent='Camera is on. Nothing is recorded until you press Take photo.';
+  }catch(err){
+    stream=null;
+    if(err&&(err.name==='SecurityError'||err.name==='NoSupport')){photoMode();return}
+    const denied=err&&err.name==='NotAllowedError',none=err&&err.name==='NotFoundError';
+    $('camMsg').textContent=none?'No camera was found. You can use a photo instead.'
+      :inClaude?"Claude's page viewer blocks cameras in every browser, so the camera can't start here. Download the photo booth file and open it straight in Chrome, Edge, Firefox or Safari, or use a photo instead."
+      :!denied?"The camera couldn't start. Check that no other app is using it, then try again, or use a photo instead."
+      :'Camera permission was declined. Allow camera access from the icon in your address bar and try again, or use a photo instead.';
+  }
+}
+function stopCam(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;if(src===video){src=null;ready(false)}$('camToggle').hidden=true;$('srcNote').textContent='Camera is off.'}
+$('camOn').addEventListener('click',startCam);
+$('camToggle').addEventListener('click',stopCam);
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{if(stream)stopCam();src=img;ready(true);$('srcNote').textContent='Using your photo. Pick a frame and press Take photo.'};
+  img.onerror=()=>toast("That file couldn't be opened as a picture.");
+  img.src=URL.createObjectURL(f);e.target.value='';
+});
+$('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;$('mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('snap').textContent=mode==='strip'?'Take 3 photos':'Take photo'});
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function countdown(sec,label){for(let k=sec;k>0;k--){$('count').innerHTML=`<b>${k}</b>${label?`<span>${label}</span>`:''}`;await sleep(1000)}$('count').innerHTML=''}
+function flash(){const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+function grab(){const c=document.createElement('canvas');c.width=W;c.height=H;render(c.getContext('2d'),lastT);return c}
+function strip(frames){
+  const pw=640,ph=480,m=30,g=20,foot=150,sc=document.createElement('canvas');
+  sc.width=pw+2*m;sc.height=m+3*ph+2*g+foot;const c=sc.getContext('2d');
+  c.fillStyle=TPL[cur].bg;c.fillRect(0,0,sc.width,sc.height);
+  frames.forEach((f,i)=>c.drawImage(f,m,m+i*(ph+g),pw,ph));
+  const fy=m+3*ph+2*g,o=opts();c.textAlign='center';c.textBaseline='middle';
+  c.fillStyle='#fff';c.font=F('700',46);c.fillText(o.msg||TPL[cur].msgs[0],sc.width/2,fy+52,pw);
+  c.fillStyle='rgba(255,255,255,.82)';c.font=F('500',24);
+  c.fillText([o.sign,today.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})].filter(Boolean).join('  ·  '),sc.width/2,fy+102,pw);
+  return sc;
+}
+async function snap(){
+  if(busy||!src)return;busy=true;$('snap').disabled=true;
+  const n=mode==='strip'?3:1,timer=+$('timer').value,frames=[];
+  for(let i=0;i<n;i++){await countdown(i?Math.max(timer,2):timer,n>1?`Photo ${i+1} of ${n}`:'');frames.push(grab());flash();if(i<n-1)await sleep(500)}
+  const out=n>1?strip(frames):frames[0];
+  out.toBlob(b=>{if(b)addShot(b,n>1);busy=false;$('snap').disabled=!src},'image/jpeg',.92);
+}
+$('snap').addEventListener('click',snap);
+
+function addShot(blob,isStrip){shots.unshift({url:URL.createObjectURL(blob),blob,name:TPL[cur].name,strip:isStrip,n:shots.length+1});drawShots();toast(isStrip?'Strip added to your photos.':'Photo added to your photos.')}
+function drawShots(){
+  $('galN').textContent=shots.length?`${shots.length} ${shots.length===1?'photo':'photos'} so far. They disappear when you close the page, so save the ones you love.`:'Photos you take appear here.';
+  $('shots').innerHTML=shots.length?shots.map((s,i)=>`<figure class="shot"><img src="${s.url}" alt="${s.strip?'Photo strip':'Photo'} with the ${s.name} frame"><div><button class="save" data-i="${i}">Save</button><button data-del="${i}">Remove</button></div></figure>`).join('')
+    :'<p class="empty">No photos yet. Turn on your camera, choose a frame and press Take photo.</p>';
+}
+$('shots').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.del!==undefined){const [s]=shots.splice(+b.dataset.del,1);URL.revokeObjectURL(s.url);drawShots();return}
+  const s=shots[+b.dataset.i],fn=`global-booth-${s.strip?'strip':'photo'}-${s.n}.jpg`;
+  if(dl){try{await dl.save({filename:fn,data:s.blob});toast('Saved.')}catch(err){if(err&&err.code!=='declined')toast("Couldn't save just now. Right-click or long-press the photo to save it.")}return}
+  if(inClaude){toast('Saving isn’t available in this view. Right-click or long-press the photo to save it.');return}
+  const a=document.createElement('a');a.href=s.url;a.download=fn;document.body.appendChild(a);a.click();a.remove();
+  let framed=true;try{framed=window.self!==window.top}catch(e){}
+  if(framed)toast('If the download doesn’t start, right-click the photo (or long-press on a phone) and save it.');
+});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3400)}
+
+/* season calendar */
+const SEASON=[
+ ['2026-11-06','2026-11-10','Nov 6–10, 2026','Diwali','The festival of lights for Hindu, Jain and Sikh communities. The main day, with Lakshmi Puja, was Nov 8.'],
+ ['2026-11-24','2026-11-24','Nov 24, 2026','Guru Nanak Gurpurab','Sikhs celebrate the birth of Guru Nanak, the first Sikh Guru, often with langar: free community meals open to everyone.'],
+ ['2026-12-04','2026-12-12','Dec 4–12, 2026','Hanukkah','The Jewish Festival of Lights, beginning at sundown on Dec 4, with eight nights of menorah candles.'],
+ ['2026-12-08','2026-12-08','Dec 8','Bodhi Day','Many Mahayana Buddhists, especially in Japan, mark the Buddha’s enlightenment. Other Buddhist traditions celebrate it at Vesak in spring.'],
+ ['2026-12-21','2026-12-22','Dec 21–22, 2026','Winter solstice, Yalda Night and Dongzhi','The longest night in the north: Yalda gatherings on the evening of Dec 21 and Dongzhi family meals on Dec 22. South of the equator it’s the longest day.'],
+ ['2026-12-25','2026-12-25','Dec 25','Christmas','A Christian celebration of the birth of Jesus, also enjoyed culturally by many. Orthodox churches that follow the Julian calendar celebrate on Jan 7.'],
+ ['2026-12-26','2027-01-01','Dec 26 – Jan 1','Kwanzaa','An African American and Pan-African celebration of heritage, family and community, built around seven principles.'],
+ ['2026-12-31','2027-01-01','Dec 31 – Jan 1','New Year’s Eve and Day','Hogmanay in Scotland, Ōmisoka in Japan and celebrations rolling across every time zone.'],
+ ['2027-02-06','2027-02-20','Feb 6, 2027','Lunar New Year','The Year of the Goat begins. Spring Festival, Seollal and Tết, running to the Lantern Festival on Feb 20.'],
+ ['2027-02-08','2027-03-10','Expected Feb 8 – Mar 10, 2027','Ramadan and Eid al-Fitr','A month of fasting, reflection and community for Muslims, ending with Eid al-Fitr around Mar 9–10. Dates are confirmed by moon sighting.']
+];
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const t0=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+$('season').innerHTML=SEASON.map(([s,e,d,n,x])=>{const st=t0<day(s)?'soon':t0>day(e)?'past':'now';
+  return `<li class="${st}"><div class="d">${d}</div><div><h3>${n} <span class="pill ${st==='now'?'now':''}">${st==='now'?'Happening now':st==='past'?'Earlier this season':'Coming up'}</span></h3><p>${x}</p></div></li>`}).join('');
+
+/* principles */
+const PRIN=[
+ ['Global First','We build one global culture while respecting local perspectives.','Frames for traditions across regions, faiths and both hemispheres, greetings in 22 languages, and real dates so nobody’s season is assumed.'],
+ ['Community Powered','Culture is strengthened through employee participation.','Colleagues suggest the traditions we missed, and suggestions are shared below so the booth grows each year.'],
+ ['People-Centered','We intentionally design experiences that help employees thrive.','Frames for people who don’t celebrate or are taking a break, photos that never leave your device, a photo upload if you’d rather not use a camera, and calmer motion when your device asks for it.'],
+ ['Business Aligned','Culture enables collaboration, innovation, and performance.','The One global community frame and photo strips are made for team channels, all-hands slides and welcome messages that connect people across time zones.'],
+ ['Continuously Improving','We listen, learn, measure, and adapt.','Suggestions are collected on this page, and the season calendar shows where dates change every year, so the booth can be updated as we learn.']
+];
+$('prin').innerHTML=PRIN.map(([h,q,p])=>`<article><h3>${h}</h3><q>${q}</q><p>${p}</p></article>`).join('');
+
+/* suggestions (shared, when available) */
+const form=$('sugForm'),ideas=$('ideas');
+function setIdeas(list){
+  ideas.textContent='';
+  if(!list.length){const li=document.createElement('li'),p=document.createElement('p');p.textContent='No suggestions yet. Be the first.';li.append(p);ideas.append(li);return}
+  list.forEach(d=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=String(d.name||'').slice(0,60);li.append(b);
+    if(d.note){const p=document.createElement('p');p.textContent=String(d.note).slice(0,200);li.append(p)}ideas.append(li)});
+}
+const SHARED='https://claude.ai/artifact/8kb66ekENQzK5nvuPeq4ss';
+function noShared(){$('sgBtn').disabled=true;$('sgMsg').innerHTML=`Suggestions are collected on the <a href="${SHARED}" target="_blank" rel="noopener">shared booth page</a>. Open it to add yours.`;ideas.innerHTML=`<li><p>See everyone's suggestions on the <a href="${SHARED}" target="_blank" rel="noopener">shared booth page</a>.</p></li>`}
+if(inClaude){
+  window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
+  window.claude.use('db').then(d=>{
+    db=d;if(!db){noShared();return}
+    const timer=setTimeout(()=>{ideas.innerHTML='<li><p>Suggestions can’t be reached yet. They’ll appear when the connection returns.</p></li>'},10000);
+    db.collection('ideas').orderBy('at','desc').limit(60).onSnapshot(s=>{if(!s.metadata.fromCache)clearTimeout(timer);setIdeas(s.docs.map(x=>x.data()||{}))},()=>{clearTimeout(timer);ideas.innerHTML='<li><p>Suggestions aren’t available right now.</p></li>'});
+  }).catch(noShared);
+}else noShared();
+form.addEventListener('submit',async e=>{
+  e.preventDefault();if(!db)return;
+  const name=$('sgName').value.trim(),note=$('sgNote').value.trim();
+  if(!name){$('sgMsg').textContent='Add the tradition or idea first.';$('sgName').focus();return}
+  $('sgBtn').disabled=true;
+  try{await db.collection('ideas').add({name:name.slice(0,60),note:note.slice(0,200),at:Date.now()});form.reset();$('sgMsg').textContent='Thank you! Your suggestion was added.'}
+  catch(err){$('sgMsg').textContent=err&&err.code==='invalid_argument'?'Your access to this page is view-only, so suggestions can’t be added from here.':'Couldn’t add that just now. Please try again.'}
+  $('sgBtn').disabled=false;
+});
+
+let popOK=/^https:\/\//.test(BOOTH_URL);
+if(popOK)$('camPop').href=BOOTH_URL;
+function photoMode(){
+  $('camOn').hidden=true;$('upLink').hidden=true;$('camToggle').hidden=true;$('camMsg').textContent='';
+  $('camPop').hidden=!popOK;$('upLink2').hidden=!popOK;$('upBig').hidden=popOK;
+  $('gateH').textContent=popOK?'Ready for your close-up?':'Add your photo';
+  $('gateP').textContent=popOK?'This page can’t use your camera, so the booth opens in a new tab where it can. Your browser will ask for camera permission there.':'Snap a selfie on your phone, or pick a photo from your computer. Then choose a frame and press Take photo.';
+  if(!src)$('srcNote').textContent='Your photo stays on your device and is never uploaded.';
+}
+
+$('upBig').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
+let camOK=!inClaude&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+try{if(camOK&&document.featurePolicy&&!document.featurePolicy.allowsFeature('camera'))camOK=false}catch(e){}
+if(!camOK)photoMode();
+drawShots();buildPicker();requestAnimationFrame(loop);
+Promise.all(['600 34px Fredoka','700 90px Fredoka','700 90px Caveat','600 46px Caveat'].map(f=>document.fonts.load(f))).then(buildPicker).catch(()=>{});
+}
+</script>
+</body>
+</html>
