@@ -480,6 +480,32 @@ const TPL=[
    pos.forEach(([x,b],i)=>{c.fillStyle='#dfe7f2';c.fillRect(x-12,b-6,24,8);c.fillStyle=i%2?'#8ec5ff':'#ffffff';c.fillRect(x-6,b-44,12,38);flame(c,x,b-46,1,t,i)});
    text(c,o.msg,W/2,o.sign?H-125:H-92,84,'#ffffff');text(c,o.sign,W/2,H-58,34,'#a9cbff');
  }},
+ {id:'malta',g:'B',name:'Malta: Republic Day and St Lucy',when:'Dec 13 · Jum ir-Repubblika and Santa Luċija',info:'Malta’s Republic Day (Jum ir-Repubblika) marks Dec 13, 1974, when Malta became a republic, with a ceremonial parade, national awards and fireworks. Dec 13 is also the feast of St Lucy (Santa Luċija), patron of Mtarfa and of the hamlet of Santa Luċija in Gozo. Maltese festas bring band marches, fireworks and decorated streets.',msgs:['Il-festa t-tajba!','Happy Republic Day, Malta','Greetings from Malta'],bg:'#8c1d2b',draw(c,t,o){
+   shadeTop(c,280,.45);shadeBot(c,330,.5);
+   [[190,180,0,'#ffd23f'],[W-190,160,.45,'#ff5e4d'],[W/2+30,100,.7,'#ffffff']].forEach(([fx,fy,k,col])=>{const p=(t*.45+k)%1,r=30+110*p,dr=p*p*30;
+     c.save();c.globalAlpha=1-p;c.fillStyle=col;c.strokeStyle=col;c.lineWidth=2.5;
+     for(let i=0;i<24;i++){const a=i/24*TAU,x1=fx+Math.cos(a)*r,y1=fy+Math.sin(a)*r+dr;c.beginPath();c.moveTo(fx+Math.cos(a)*r*.6,fy+Math.sin(a)*r*.6+dr*.6);c.lineTo(x1,y1);c.stroke();c.beginPath();c.arc(x1,y1,3,0,TAU);c.fill()}
+     c.restore()});
+   const by=x=>14+26*Math.sin(Math.PI*(x%300)/300);
+   c.strokeStyle='#5a3a1a';c.lineWidth=2;c.beginPath();for(let x=0;x<=W;x+=10){x?c.lineTo(x,by(x)):c.moveTo(x,by(x))}c.stroke();
+   for(let x=8,i=0;x<W;x+=40,i++){const y=by(x),y2=by(x+30);c.fillStyle=i%2?'#ffffff':'#cf142b';c.beginPath();c.moveTo(x,y);c.lineTo(x+30,y2);c.lineTo(x+15,(y+y2)/2+38);c.closePath();c.fill()}
+   const stone='#e6c48f',dark='#b98d55',win='#4a3424';
+   // parish church, left
+   c.fillStyle=stone;c.fillRect(140,H-305,60,45);c.beginPath();c.arc(170,H-305,40,Math.PI,TAU);c.fill();c.fillRect(164,H-362,12,18);
+   c.fillStyle=dark;c.fillRect(140,H-305,60,4);
+   c.fillStyle=stone;c.fillRect(80,H-262,180,130);c.beginPath();c.moveTo(70,H-262);c.lineTo(170,H-300);c.lineTo(270,H-262);c.closePath();c.fill();
+   [[52,H-345],[244,H-345]].forEach(([x,y])=>{c.fillStyle=stone;c.fillRect(x,y,44,213);c.beginPath();c.arc(x+22,y,22,Math.PI,TAU);c.fill();c.fillStyle=win;c.beginPath();c.moveTo(x+14,y+60);c.lineTo(x+14,y+40);c.arc(x+22,y+40,8,Math.PI,TAU);c.lineTo(x+30,y+60);c.fill()});
+   c.fillStyle=win;c.beginPath();c.moveTo(150,H-132);c.lineTo(150,H-185);c.arc(170,H-185,20,Math.PI,TAU);c.lineTo(190,H-132);c.fill();
+   c.beginPath();c.arc(170,H-235,12,0,TAU);c.fill();
+   // townhouses with gallarija balconies, right
+   ['#2e7d5b','#b3261e','#1d5fa8'].forEach((col,i)=>{const x=W-300+i*95,h=[110,135,118][i];
+     c.fillStyle=i===1?'#dcb77f':stone;c.fillRect(x,H-132-h,95,h);c.fillStyle=dark;c.fillRect(x,H-132-h,95,6);
+     c.fillStyle=col;c.fillRect(x+18,H-132-h+22,59,44);c.fillStyle=dark;c.fillRect(x+14,H-132-h+66,67,6);
+     c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=2;c.strokeRect(x+24,H-132-h+28,47,30);c.beginPath();c.moveTo(x+47.5,H-132-h+28);c.lineTo(x+47.5,H-132-h+58);c.stroke();
+     c.fillStyle=win;c.fillRect(x+36,H-162,22,30)});
+   c.fillStyle=stone;c.fillRect(0,H-132,W,132);c.fillStyle=dark;c.fillRect(0,H-132,W,5);
+   text(c,o.msg,W/2,o.sign?H-86:H-66,60,'#8c1d2b',{shadow:false,max:W-160});text(c,o.sign,W/2,H-36,28,'#5a3a1a',{shadow:false,max:W-160});
+ }},
  {id:'solstice',g:'B',name:'Solstice, Yalda and Dongzhi',when:'Dec 21–22, 2026',info:"The longest night north of the equator, and the longest day south of it. Many mark it: Yalda Night (evening of Dec 21) in Iran, Afghanistan, Central Asia and the diaspora, with pomegranates, watermelon and Hafez poetry; Dongzhi (Dec 22) across East Asia with tangyuan or dumplings; and Yule, observed by many Pagans and others.",msgs:['Happy solstice','Yalda mobarak','Happy Dongzhi','Welcome back, light'],bg:'#1b2459',draw(c,t,o){
    shadeTop(c,440,.88,'12,18,58');shadeBot(c,260,.7);
    sky.forEach(s=>{c.globalAlpha=.4+.6*Math.abs(Math.sin(t*1.2+s.p));c.fillStyle='#fff';c.beginPath();c.arc(s.x,s.y,s.r,0,TAU);c.fill()});c.globalAlpha=1;
@@ -664,6 +690,7 @@ const SEASON=[
  ['2026-11-24','2026-11-24','Nov 24, 2026','Guru Nanak Gurpurab','Sikhs celebrate the birth of Guru Nanak, the first Sikh Guru, often with langar: free community meals open to everyone.'],
  ['2026-12-04','2026-12-12','Dec 4–12, 2026','Hanukkah','The Jewish Festival of Lights, beginning at sundown on Dec 4, with eight nights of menorah candles.'],
  ['2026-12-08','2026-12-08','Dec 8','Bodhi Day','Many Mahayana Buddhists, especially in Japan, mark the Buddha’s enlightenment. Other Buddhist traditions celebrate it at Vesak in spring.'],
+ ['2026-12-13','2026-12-13','Dec 13','Malta: Republic Day and St Lucy’s feast','Jum ir-Repubblika marks Malta becoming a republic in 1974. The same day, Mtarfa and Santa Luċija in Gozo celebrate their patron, St Lucy.'],
  ['2026-12-21','2026-12-22','Dec 21–22, 2026','Winter solstice, Yalda Night and Dongzhi','The longest night in the north: Yalda gatherings on the evening of Dec 21 and Dongzhi family meals on Dec 22. South of the equator it’s the longest day.'],
  ['2026-12-25','2026-12-25','Dec 25','Christmas','A Christian celebration of the birth of Jesus, also enjoyed culturally by many. Orthodox churches that follow the Julian calendar celebrate on Jan 7.'],
  ['2026-12-26','2027-01-01','Dec 26 – Jan 1','Kwanzaa','An African American and Pan-African celebration of heritage, family and community, built around seven principles.'],
@@ -678,7 +705,7 @@ $('season').innerHTML=SEASON.map(([s,e,d,n,x])=>{const st=t0<day(s)?'soon':t0>da
 
 /* principles */
 const PRIN=[
- ['Global First','We build one global culture while respecting local perspectives.','Frames for traditions across regions, faiths and both hemispheres, greetings in 22 languages, and real dates so nobody’s season is assumed.'],
+ ['Global First','We build one global culture while respecting local perspectives.','Frames for traditions across regions, faiths and both hemispheres, local celebrations like Malta’s Republic Day, greetings in 22 languages, and real dates so nobody’s season is assumed.'],
  ['Community Powered','Culture is strengthened through employee participation.','Colleagues suggest the traditions we missed, and suggestions are shared below so the booth grows each year.'],
  ['People-Centered','We intentionally design experiences that help employees thrive.','Frames for people who don’t celebrate or are taking a break, photos that never leave your device, a photo upload if you’d rather not use a camera, and calmer motion when your device asks for it.'],
  ['Business Aligned','Culture enables collaboration, innovation, and performance.','The One global community frame and photo strips are made for team channels, all-hands slides and welcome messages that connect people across time zones.'],
